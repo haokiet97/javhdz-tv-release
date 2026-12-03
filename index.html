@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JavHDz TV — Ứng dụng trình duyệt cho Android TV</title>
+<meta name="description" content="JavHDz TV là ứng dụng TRÌNH DUYỆT (trình duyệt/trình phát) cho Android TV Box. Chỉ 18+. Không lưu trữ nội dung." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>" />
+<style>
+  :root{
+    --bg:#0b0d12; --bg2:#11141c; --card:#161a24; --line:#242a38;
+    --txt:#e8ebf2; --muted:#9aa3b5; --accent:#ff3b6b; --accent2:#ff6b8f;
+    --warn-bg:#2a1216; --warn-line:#ff3b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%, #1a1030 0%, var(--bg) 55%) no-repeat, var(--bg);
+    color:var(--txt); line-height:1.6; -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Age / disclaimer banner */
+  .agebar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(42,18,22,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--warn-line);
+    font-size:13px;color:#ffd0d8;text-align:center;padding:8px 16px;
+  }
+  .agebar strong{color:#fff}
+
+  header{text-align:center;padding:64px 0 24px}
+  .logo{
+    font-size:clamp(36px,7vw,64px);font-weight:800;letter-spacing:-1px;
+    background:linear-gradient(100deg,var(--accent),#fff 60%,var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .logo small{font-weight:600;font-size:.42em;color:var(--muted);-webkit-text-fill-color:var(--muted);letter-spacing:2px}
+  .tagline{color:var(--muted);font-size:clamp(15px,2.4vw,19px);margin-top:12px}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--muted)}
+  .badge .dot{color:#3ddc84}
+
+  .cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin:36px 0 8px}
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;
+    background:linear-gradient(180deg,var(--accent2),var(--accent));
+    color:#fff;font-weight:700;font-size:18px;
+    padding:16px 40px;border-radius:14px;border:none;
+    box-shadow:0 10px 30px -8px rgba(255,59,107,.6);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 16px 40px -8px rgba(255,59,107,.75)}
+  .btn svg{width:22px;height:22px}
+  .cta .hint{font-size:13px;color:var(--muted)}
+  .version{font-size:13px;color:var(--muted)}
+  code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:.9em;color:#c9d2e6}
+
+  /* Disclaimer — prominent card */
+  .disclaimer{
+    margin:44px 0;border:2px solid var(--warn-line);border-radius:18px;
+    background:linear-gradient(180deg,var(--warn-bg),#1a0f13);
+    padding:26px 28px;
+    box-shadow:0 0 0 1px rgba(255,59,107,.15), 0 20px 50px -20px rgba(255,59,107,.35);
+  }
+  .disclaimer .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .disclaimer .head .icn{font-size:26px}
+  .disclaimer .head h2{font-size:19px;color:#ff8aa6;letter-spacing:.3px;text-transform:uppercase}
+  .disclaimer p{color:#ffdde4;font-size:15.5px;margin-bottom:12px}
+  .disclaimer p:last-child{margin-bottom:0}
+  .disclaimer strong{color:#fff}
+  .disclaimer .adult{display:inline-block;margin-top:6px;background:var(--accent);color:#fff;font-weight:800;padding:2px 10px;border-radius:6px;font-size:14px}
+
+  section{margin:52px 0}
+  h3.sec{font-size:22px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  h3.sec .n{display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--card);border:1px solid var(--line);align-items:center;justify-content:center;font-size:15px;color:var(--accent2)}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h4{font-size:16px;margin-bottom:10px;color:#fff}
+  .card ol,.card ul{margin-left:18px;color:var(--muted);font-size:14.5px}
+  .card li{margin:7px 0}
+  .card li::marker{color:var(--accent)}
+  .card code{display:inline-block;margin:3px 0}
+
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  @media(max-width:720px){.shots{grid-template-columns:1fr}}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .cap{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+  @media(max-width:640px){.features{grid-template-columns:1fr 1fr}}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .feat .e{font-size:22px}
+  .feat .t{font-weight:600;margin-top:6px;font-size:14.5px}
+  .feat .d{color:var(--muted);font-size:12.5px;margin-top:3px}
+
+  footer{border-top:1px solid var(--line);margin-top:64px;padding:30px 0 60px;text-align:center;color:var(--muted);font-size:13px}
+  footer .mini{font-size:12px;margin-top:8px;color:#6b7488;max-width:640px;margin-left:auto;margin-right:auto}
+</style>
+</head>
+<body>
+
+<!-- BANNER CẢNH BÁO NỔI BẬT -->
+<div class="agebar">
+  ⚠️ <strong>CHỈ DÀNH CHO NGƯỜI 18+</strong> · Đây là ứng dụng <strong>TRÌNH DUYỆT</strong>, không lưu trữ nội dung.
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div class="logo">JavHDz <small>TV</small></div>
+    <p class="tagline">Ứng dụng <b>trình duyệt / trình phát</b> dành cho Android TV Box</p>
+    <div class="badges">
+      <span class="badge"><span class="dot">●</span> Android 7.0+ (TV Box)</span>
+      <span class="badge">Remote D-pad</span>
+      <span class="badge">18+ only</span>
+    </div>
+  </header>
+
+  <div class="cta">
+    <a class="btn" href="https://github.com/haokiet97/javhdz-tv-release/releases/latest/download/app-release.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Tải APK (bản mới nhất)
+    </a>
+    <span class="hint">Luôn trỏ tới bản release mới nhất · cài trực tiếp trên TV Box</span>
+    <span class="version">Hoặc xem các bản phát hành: <a href="https://github.com/haokiet97/javhdz-tv-release/releases">github.com/haokiet97/javhdz-tv-release/releases</a></span>
+  </div>
+
+  <!-- ============ DISCLAIMER NỔI BẬT ============ -->
+  <div class="disclaimer" id="disclaimer">
+    <div class="head"><span class="icn">⚖️</span><h2>Tuyên bố miễn trừ trách nhiệm</h2></div>
+    <p>
+      <strong>Đây CHỈ LÀ ỨNG DỤNG DUYỆT (trình duyệt / trình phát).</strong>
+      Toàn bộ nội dung và bản quyền thuộc về <strong>website gốc (javhdz)</strong>.
+      Nhà phát triển <strong>KHÔNG lưu trữ nội dung</strong> và
+      <strong>KHÔNG chịu trách nhiệm</strong> về nội dung, bản quyền hay bất kỳ vấn đề pháp lý nào phát sinh.
+    </p>
+    <p>
+      Ứng dụng chỉ hiển thị/trình phát nội dung công khai do website gốc cung cấp — giống như một trình duyệt web.
+      Mọi khiếu nại về nội dung/bản quyền cần gửi tới chủ sở hữu website gốc.
+    </p>
+    <p>
+      <strong>Nội dung người lớn.</strong> Chỉ sử dụng nếu bạn đã đủ <strong>18 tuổi</strong> và tuân thủ pháp luật nơi bạn sinh sống.
+      <span class="adult">18+</span>
+    </p>
+  </div>
+
+  <!-- Cài đặt -->
+  <section>
+    <h3 class="sec"><span class="n">1</span> Bật cài đặt từ nguồn không xác định (Unknown Sources)</h3>
+    <p class="sub">Android TV bắt buộc cho phép cài APK ngoài Google Play.</p>
+    <div class="grid">
+      <div class="card">
+        <h4>Cách A — Trên TV Box (Remote)</h4>
+        <ol>
+          <li>Mở <b>Cài đặt (Settings)</b></li>
+          <li>Vào <b>Bảo mật &amp; giới hạn (Security &amp; restrictions)</b></li>
+          <li>Chọn <b>Unknown Sources / Cài đặt ứng dụng không rõ nguồn gốc</b> → <b>Bật</b> cho trình quản lý file / trình duyệt bạn dùng để tải.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4>Cách B — Cài qua adb (khuyến nghị)</h4>
+        <ol>
+          <li>Bật <b>Developer options</b> + <b>USB/Network debugging</b> trên box.</li>
+          <li>Trên máy tính: <code>adb connect &lt;IP-box&gt;:5555</code></li>
+          <li>Tải APK rồi cài:</li>
+        </ol>
+        <code>adb install -r app-release.apk</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cài APK -->
+  <section>
+    <h3 class="sec"><span class="n">2</span> Cài đặt APK</h3>
+    <p class="sub">Chọn một trong các cách sau:</p>
+    <div class="grid">
+      <div class="card">
+        <h4>Qua USB / trình quản lý file</h4>
+        <ol>
+          <li>Tải <code>app-release.apk</code> bằng máy tính.</li>
+          <li>Copy vào USB → cắm vào TV Box.</li>
+          <li>Dùng trình quản lý file (ví dụ <i>File Commander / X-plore</i>) mở APK → <b>Cài đặt</b>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4>Qua ADB từ máy tính</h4>
+        <ol>
+          <li>Tải APK (nút phía trên).</li>
+          <li>Kết nối box: <code>adb connect &lt;IP&gt;:5555</code></li>
+          <li>Cài &amp; chạy:</li>
+        </ol>
+        <code>adb install -r app-release.apk</code><br/>
+        <code>adb shell monkey -p com.javhdz.tv 1</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tính năng -->
+  <section>
+    <h3 class="sec"><span class="n">✦</span> Tính năng</h3>
+    <div class="features">
+      <div class="feat"><div class="e">📺</div><div class="t">Tối ưu TV Box</div><div class="d">Điều khiển bằng remote D-pad, focus rõ ràng</div></div>
+      <div class="feat"><div class="e">🔞</div><div class="t">Cổng tuổi 18+</div><div class="d">Xác nhận độ tuổi trước khi vào</div></div>
+      <div class="feat"><div class="e">▶️</div><div class="t">Trình phát HLS</div><div class="d">ExoPlayer, tua tiến/lùi bằng giữ phím</div></div>
+      <div class="feat"><div class="e">🔎</div><div class="t">Tìm kiếm</div><div class="d">Bàn phím ảo hoặc bàn phím Bluetooth</div></div>
+      <div class="feat"><div class="e">⚙️</div><div class="t">Cấu hình linh hoạt</div><div class="d">Đổi domain, chọn server ưu tiên, tốc độ tua</div></div>
+      <div class="feat"><div class="e">📦</div><div class="t">Nhẹ &amp; nhanh</div><div class="d">APK ~3MB sau tối ưu R8</div></div>
+    </div>
+  </section>
+
+  <!-- Screenshots (nội dung an toàn) -->
+  <section>
+    <h3 class="sec"><span class="n">▢</span> Giao diện</h3>
+    <p class="sub">Một số màn hình (nội dung phim đã được lược bỏ).</p>
+    <div class="shots">
+      <div class="shot">
+        <img src="assets/01_age_gate.jpg" alt="Màn hình xác nhận 18+" loading="lazy"/>
+        <div class="cap">Cổng xác nhận 18+ trước khi sử dụng</div>
+      </div>
+      <div class="shot">
+        <img src="assets/20_settings.jpg" alt="Màn hình cài đặt" loading="lazy"/>
+        <div class="cap">Cài đặt: domain, server ưu tiên, tốc độ tua</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>JavHDz TV · Ứng dụng trình duyệt cho Android TV Box</div>
+    <div class="mini">
+      Đây CHỈ LÀ ỨNG DỤNG DUYỆT (trình duyệt / trình phát). Toàn bộ nội dung và bản quyền thuộc về website gốc (javhdz).
+      Nhà phát triển KHÔNG lưu trữ nội dung và KHÔNG chịu trách nhiệm về nội dung, bản quyền hay bất kỳ vấn đề pháp lý nào phát sinh. Chỉ 18+.
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
